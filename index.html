@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skycast — live weather, radar & air quality</title>
+  <meta name="description" content="Hyper-local forecast, animated radar, air quality and smart advice. Free, private, works offline.">
+  <meta name="theme-color" content="#0b1530">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-sky="clear-day">
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="logo" href="/" aria-label="Skycast home"><svg viewBox="0 0 64 64" width="30" height="30"><circle cx="24" cy="25" r="9" fill="#ffd45e"/><path d="M20 46h26a9 9 0 0 0 1.5-17.9A13 13 0 0 0 22.6 25 10.500 10.500 0 0 0 20 46z" fill="#fff"/></svg><span>Skycast</span></a>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search any city…   ( / )" autocomplete="off" spellcheck="false" aria-label="Search city" aria-autocomplete="list" aria-controls="results">
+      <ul id="results" role="listbox" hidden></ul>
+    </div>
+    <button id="locate" class="btn" title="Use my location" aria-label="Use my location">📍</button>
+    <button id="unit" class="btn unit" title="Switch units" aria-label="Switch units">°C</button>
+  </header>
+
+  <nav id="favs" class="favs" aria-label="Saved places"></nav>
+
+  <main id="app" aria-live="polite">
+    <section class="hero skeleton" id="hero"></section>
+    <section id="alerts"></section>
+    <section id="insights" class="chips"></section>
+    <section class="card" id="hourly-card"><h2>Next 48 hours <small>hover or drag to scrub</small></h2><div id="hourly" class="scroll-x"></div></section>
+    <div class="cols">
+      <section class="card" id="daily-card"><h2>10-day forecast</h2><div id="daily"></div></section>
+      <aside class="stack">
+        <section class="card" id="sun-card"></section>
+        <section class="card" id="moon-card"></section>
+      </aside>
+    </div>
+    <section class="tiles" id="tiles"></section>
+    <section class="card" id="air-card" hidden></section>
+    <section class="card" id="radar-card"><h2>Live map <small>radar · satellite clouds</small>
+      <span class="seg" id="radar-mode"><button class="on" data-m="radar">Radar</button><button data-m="sat">Satellite</button></span></h2>
+      <div id="radar" class="radar"><button id="radar-load" class="btn big">Load radar map</button></div></section>
+  </main>
+
+  <footer>
+    Data: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> ·
+    Radar: <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a> ·
+    Maps: Esri · No tracking, no keys, everything stays on your device.
+  </footer>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
